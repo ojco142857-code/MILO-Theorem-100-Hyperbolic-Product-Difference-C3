@@ -17,7 +17,7 @@ En el problema del cuadrado mágico $3\times 3$ de cuadrados perfectos estrictam
 
 Este paquete autocontenido certifica el Teorema `#100` junto con **cuatro motores estructurales** y un **Teorema Maestro**:
 1. **Motor 1 (`identidad_hiperbolica_y_dual_eliptica_100`):** puente simultáneo entre la identidad hiperbólica $(R^2 - I^2)(T^2 - K^2) = A^2 - B^2$, la norma gaussiana dual $(R^2 + I^2)(T^2 + K^2) = (RT + IK)^2 + B^2$, el acoplamiento $(RT + IK)^2 - A^2 = 4 R I T K$ y la transferencia exacta $d^2 \mid (R^2 - I^2)(T^2 - K^2)$.
-2. **Motor 2 (`coprimalidad_y_paridad_factores_Q_2J_100`):** bajo $Q$ impar y $\gcd(Q, J) = 1$, demuestra $\operatorname{IsCoprime}(Q - 2J, Q + 2J)$, imparidad de ambos factores y la ley exacta módulo $8$: $(Q - 2J)(Q + 2J) \equiv 1 \pmod 8$ si $2 \mid J$, y $\equiv 5 \pmod 8$ si $J$ es impar.
+**Motor 2 — Coprimality and modulo-8 arithmetic of Q ± 2J:** Under the assumptions that Q is odd and gcd(Q, J) = 1, proves that Q − 2J and Q + 2J are coprime odd integers. Establishes the exact congruence modulo 8: their product is congruent to 1 when J is even and to 5 when J is odd.
 3. **Motor 3 (`necesidad_hipotesis_y_colapso_degenerado_100`):** necesidad estricta de ambas hipótesis con contraejemplos explícitos $(Q, J) = (2, 1)$ y $(3, 3)$, más la caracterización exacta del colapso a cero: $(R^2 - I^2)(T^2 - K^2) = 0 \iff d = 0 \lor Q = \pm 2J$.
 4. **Motor 4 (`testigos_aritmeticos_exactos_c3_100`):** tres testigos enteros exactos que cubren $J$ par ($105 = 1^2 \cdot 7 \cdot 15 \equiv 1 \pmod 8$), $J$ impar ($189 = 1^2 \cdot 27 \cdot 7 \equiv 5 \pmod 8$) y escala no trivial $d = 5$ ($2625 = 5^2 \cdot 7 \cdot 15$).
 
