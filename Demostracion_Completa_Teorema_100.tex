@@ -1,0 +1,180 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
+\setlength{\textwidth}{163mm}
+\setlength{\oddsidemargin}{-1.9mm}
+\setlength{\topmargin}{-15mm}
+\setlength{\textheight}{247mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\tablename}{Tabla}
+
+\title{\textbf{Demostración completa y autocontenida del Teorema \#100 de MILO}\\[4pt]
+\large Restricción hiperbólica del producto de diferencias en la rama $c = 3$ (\texttt{restriccion\_producto\_diferencias\_c3})}
+\author{Guillermo Antonio Rojas Avilés\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+\date{11 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\section{Introducción y alcance del resultado}
+
+Este documento presenta la demostración completa, paso a paso y sin omisiones, del \textbf{Teorema \#100} del Índice Maestro de MILO (\texttt{restriccion\_producto\_diferencias\_c3}), situado en la Sección~6.22 (\texttt{FORMAL\_N3/AuditoriaRamaC3\_Seccion6\_22.lean}, líneas 8--19), dentro de la rama $c = 3$ del Nivel~3 ($N_3$: centros triprimos $E = p^{2a} q^{2b} r^{2c}$) del problema $9/9$ de cuadrados mágicos $3\times 3$ en el dominio estrictamente positivo ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$, ocho sumas mágicas iguales a $3E$, nueve entradas distintas y primitivas).
+
+\medskip
+\noindent\textbf{Enunciado completo del Teorema \#100.}
+\emph{Sean $R, I, T, K, A, B, d, Q, J \in \mathbb{Z}$ enteros tales que:}
+\[
+  A = RT - IK, \qquad B = IT - RK, \qquad A^2 = d^2 Q^2, \qquad B^2 = 4 d^2 J^2.
+\]
+\emph{Entonces se cumple la identidad entera exacta:}
+\[
+  (R^2 - I^2)(T^2 - K^2) = d^2 \big((Q - 2J)(Q + 2J)\big).
+\]
+
+\medskip
+\noindent\textbf{Motores estructurales demostrados en este paquete:}
+\begin{enumerate}
+  \item \textbf{Motor 1 (Puente hiperbólico--elíptico y transferencia de $d^2$):} identidad hiperbólica $(R^2 - I^2)(T^2 - K^2) = A^2 - B^2$, identidad elíptica dual $(R^2 + I^2)(T^2 + K^2) = (RT + IK)^2 + B^2$, identidad de acoplamiento $(RT + IK)^2 - A^2 = 4 R I T K$ y divisibilidad $d^2 \mid (R^2 - I^2)(T^2 - K^2)$.
+  \item \textbf{Motor 2 (Coprimalidad y aritmética módulo 8 de $Q \pm 2J$):} bajo $Q$ impar y $\gcd(Q, J) = 1$, demuestra $\gcd(Q - 2J, Q + 2J) = 1$, imparidad de ambos factores y la ley fina $(Q - 2J)(Q + 2J) \equiv 1 \pmod 8$ ($2 \mid J$) o $\equiv 5 \pmod 8$ ($2 \nmid J$).
+  \item \textbf{Motor 3 (Necesidad de hipótesis y colapso degenerado):} contraejemplos explícitos $(2, 1)$ y $(3, 3)$ y equivalencia exacta $(R^2 - I^2)(T^2 - K^2) = 0 \iff d = 0 \lor Q = \pm 2J$.
+  \item \textbf{Motor 4 (Testigos aritméticos exactos):} verificación completa de tres testigos no degenerados en $\mathbb{Z}$ ($105$, $189$ y $2625$).
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Delimitación honesta del alcance.}
+La presente demostración certifica incondicionalmente el Teorema~\#100 y sus cuatro motores estructurales dentro de la rama $c = 3$ de $N_3$ (rama ya cerrada en MILO). Permanecen explícitamente abiertos el cierre global de $N_3$ (frentes en $c = 1$ y residuos de $c = 2$ fuera de $G^2 < P$) y el problema general $9/9$ para $\omega(E) \ge 4$.
+
+\section{Paso 1: Demostración directa del Teorema \#100}
+
+Partimos de las definiciones bilineales $A = RT - IK$ y $B = IT - RK$. Calculamos explícitamente $A^2 - B^2$ expandiendo ambos cuadrados en el anillo conmutativo $\mathbb{Z}$:
+\begin{align*}
+  A^2 &= (RT - IK)^2 = R^2 T^2 - 2 R I T K + I^2 K^2, \\
+  B^2 &= (IT - RK)^2 = I^2 T^2 - 2 R I T K + R^2 K^2.
+\end{align*}
+Al restar la segunda igualdad de la primera, el término cruzado $-2 R I T K$ se cancela idénticamente:
+\begin{align*}
+  A^2 - B^2 &= (R^2 T^2 + I^2 K^2) - (I^2 T^2 + R^2 K^2) \\
+            &= R^2 (T^2 - K^2) - I^2 (T^2 - K^2) \\
+            &= (R^2 - I^2)(T^2 - K^2).
+\end{align*}
+A continuación sustituimos las hipótesis cuadráticas $A^2 = d^2 Q^2$ y $B^2 = 4 d^2 J^2$:
+\[
+  (R^2 - I^2)(T^2 - K^2) = A^2 - B^2 = d^2 Q^2 - 4 d^2 J^2 = d^2 (Q^2 - 4 J^2).
+\]
+Finalmente aplicamos la diferencia de cuadrados $Q^2 - (2J)^2 = (Q - 2J)(Q + 2J)$:
+\[
+  (R^2 - I^2)(T^2 - K^2) = d^2 \big((Q - 2J)(Q + 2J)\big),
+\]
+lo que concluye la demostración del Teorema~\#100.
+
+\section{Paso 2: Motor 1 — Dualidad elíptica y transferencia de $d^2$}
+
+Definimos la combinación bilineal conjugada $A_+ = RT + IK$. Expandiendo $A_+^2 + B^2$ obtenemos:
+\begin{align*}
+  A_+^2 + B^2 &= (R^2 T^2 + 2 R I T K + I^2 K^2) + (I^2 T^2 - 2 R I T K + R^2 K^2) \\
+              &= R^2 T^2 + R^2 K^2 + I^2 T^2 + I^2 K^2 \\
+              &= (R^2 + I^2)(T^2 + K^2),
+\end{align*}
+que es la identidad de norma multiplicativa de Brahmagupta--Fibonacci en $\mathbb{Z}[i]$: $N((R + iI)(T - iK)) = N(R + iI)\, N(T - iK)$. Además, restando $A^2$ de $A_+^2$:
+\[
+  A_+^2 - A^2 = (RT + IK)^2 - (RT - IK)^2 = 4 R I T K.
+\]
+Por último, de la identidad del Paso~1 se deduce inmediatamente la existencia del cociente entero $q_0 = (Q - 2J)(Q + 2J) \in \mathbb{Z}$ tal que $(R^2 - I^2)(T^2 - K^2) = d^2 q_0$, es decir, $d^2 \mid (R^2 - I^2)(T^2 - K^2)$.
+
+\section{Paso 3: Motor 2 — Coprimalidad, imparidad y congruencia módulo 8 de $Q \pm 2J$}
+
+Supongamos $Q \equiv 1 \pmod 2$ y $\operatorname{IsCoprime}(Q, J)$ en $\mathbb{Z}$.
+
+\medskip
+\noindent\textbf{3.1. Imparidad de $Q - 2J$ y $Q + 2J$.}
+Como $2J$ es par y $Q$ es impar, tanto $Q - 2J \equiv Q \equiv 1 \pmod 2$ como $Q + 2J \equiv Q \equiv 1 \pmod 2$ son enteros impares.
+
+\medskip
+\noindent\textbf{3.2. Coprimalidad $\operatorname{IsCoprime}(Q - 2J, Q + 2J)$.}
+Dado que $Q$ es impar, $Q = 2 m + 1$ para $m = (Q - 1)/2 \in \mathbb{Z}$, luego
+\[
+  \frac{1 - Q}{2} \cdot 2 + 1 \cdot Q = 1 - Q + Q = 1,
+\]
+lo que prueba $\operatorname{IsCoprime}(2, Q)$. Combinando $\operatorname{IsCoprime}(Q, 2)$ con la hipótesis $\operatorname{IsCoprime}(Q, J)$ se obtiene $\operatorname{IsCoprime}(Q, 2J)$, es decir, existen $a, b \in \mathbb{Z}$ con $a Q + b (2J) = 1$. Entonces:
+\[
+  (a + b) Q + (-b)(Q - 2J) = a Q + b Q - b Q + 2 b J = a Q + b (2J) = 1,
+\]
+por lo que $\operatorname{IsCoprime}(Q, Q - 2J)$. Por otra parte, como $Q - 2J$ es impar, se cumple $\operatorname{IsCoprime}(2, Q - 2J)$ mediante $\frac{1 - (Q - 2J)}{2} \cdot 2 + 1 \cdot (Q - 2J) = 1$. Multiplicando ambas coprimalidades por la izquierda resulta $\operatorname{IsCoprime}(2Q, Q - 2J)$, luego existen $x, y \in \mathbb{Z}$ tales que $x (2Q) + y (Q - 2J) = 1$. Finalmente:
+\[
+  (y + x)(Q - 2J) + x(Q + 2J) = y(Q - 2J) + x(Q - 2J + Q + 2J) = x(2Q) + y(Q - 2J) = 1,
+\]
+demostrando $\operatorname{IsCoprime}(Q - 2J, Q + 2J)$.
+
+\medskip
+\noindent\textbf{3.3. Ley exacta módulo 4 y módulo 8.}
+Todo entero impar $x$ tiene resto $r \in \{1, 3, 5, 7\}$ módulo~$8$, y en los cuatro casos $r^2 \in \{1, 9, 25, 49\} \equiv 1 \pmod 8$; por tanto $Q^2 \equiv 1 \pmod 8$. Como $(Q - 2J)(Q + 2J) = Q^2 - 4 J^2$:
+\begin{itemize}
+  \item Módulo $4$: $4 J^2 \equiv 0 \pmod 4$, luego $(Q - 2J)(Q + 2J) \equiv Q^2 \equiv 1 \pmod 4$.
+  \item Si $J$ es par ($J = 2 q_J$): $4 J^2 = 16 q_J^2 = 8 (2 q_J^2) \equiv 0 \pmod 8$, luego $(Q - 2J)(Q + 2J) \equiv 1 \pmod 8$.
+  \item Si $J$ es impar: $J^2 \equiv 1 \pmod 8$, luego $4 J^2 \equiv 4 \pmod 8$ y $(Q - 2J)(Q + 2J) \equiv 1 - 4 \equiv 5 \pmod 8$.
+\end{itemize}
+
+\section{Paso 4: Motor 3 — Necesidad de hipótesis y colapso degenerado}
+
+\textbf{4.1. Necesidad de $Q$ impar.} Tomemos $(Q, J) = (2, 1)$. Se cumple $1 \cdot 2 + (-1) \cdot 1 = 1$, por lo que $\operatorname{IsCoprime}(2, 1)$. Sin embargo $Q - 2J = 0$ y $Q + 2J = 4$. Si existieran $u, v \in \mathbb{Z}$ con $u \cdot 0 + v \cdot 4 = 1$, tendríamos $4 v = 1$, imposible en $\mathbb{Z}$. Luego $\neg \operatorname{IsCoprime}(Q - 2J, Q + 2J)$.
+
+\medskip
+\noindent\textbf{4.2. Necesidad de $\operatorname{IsCoprime}(Q, J)$.} Tomemos $(Q, J) = (3, 3)$. Aquí $Q = 3$ es impar, pero $Q - 2J = -3$ y $Q + 2J = 9$. Si existieran $u, v \in \mathbb{Z}$ con $u(-3) + v(9) = 1$, entonces $3(3v - u) = 1$, imposible en $\mathbb{Z}$. Luego $\neg \operatorname{IsCoprime}(Q - 2J, Q + 2J)$.
+
+\medskip
+\noindent\textbf{4.3. Caracterización exacta del colapso a cero.}
+Por el Paso~1, $(R^2 - I^2)(T^2 - K^2) = d^2 (Q - 2J)(Q + 2J)$. Como $\mathbb{Z}$ carece de divisores de cero:
+\begin{align*}
+  (R^2 - I^2)(T^2 - K^2) = 0 &\iff d^2 (Q - 2J)(Q + 2J) = 0 \\
+  &\iff d^2 = 0 \;\lor\; Q - 2J = 0 \;\lor\; Q + 2J = 0 \\
+  &\iff d = 0 \;\lor\; Q = 2J \;\lor\; Q = -2J.
+\end{align*}
+
+\section{Paso 5: Motor 4 — Verificación aritmética exacta de tres testigos}
+
+Comprobamos directamente los tres testigos enteros del Motor~4 (verificados también en SymPy con $0$ errores):
+
+\begin{enumerate}
+  \item \textbf{Testigo 1 ($J$ par, $d = 1$):} $(R, I, T, K) = (3, 2, 5, 2)$.
+  \begin{itemize}
+    \item $A = 3\cdot 5 - 2\cdot 2 = 11$, $B = 2\cdot 5 - 3\cdot 2 = 4$, luego $(d, Q, J) = (1, 11, 2)$ cumple $A^2 = 121 = 1^2 \cdot 11^2$ y $B^2 = 16 = 4 \cdot 1^2 \cdot 2^2$.
+    \item Miembro izquierdo: $(3^2 - 2^2)(5^2 - 2^2) = 5 \cdot 21 = 105$.
+    \item Miembro derecho: $1^2 (11 - 4)(11 + 4) = 7 \cdot 15 = 105$.
+    \item Coprimalidad y mod 8: $(-2)\cdot 7 + 1\cdot 15 = 1$ ($\gcd(7, 15) = 1$) y $105 = 8\cdot 13 + 1 \equiv 1 \pmod 8$.
+  \end{itemize}
+  \item \textbf{Testigo 2 ($J$ impar, $d = 1$):} $(R, I, T, K) = (5, 2, 5, 4)$.
+  \begin{itemize}
+    \item $A = 5\cdot 5 - 2\cdot 4 = 17$, $B = 2\cdot 5 - 5\cdot 4 = -10$, luego $(d, Q, J) = (1, 17, -5)$ cumple $A^2 = 289 = 1^2 \cdot 17^2$ y $B^2 = 100 = 4 \cdot 1^2 \cdot (-5)^2$.
+    \item Miembro izquierdo: $(5^2 - 2^2)(5^2 - 4^2) = 21 \cdot 9 = 189$.
+    \item Miembro derecho: $1^2 (17 - (-10))(17 + (-10)) = 27 \cdot 7 = 189$.
+    \item Coprimalidad y mod 8: $(-1)\cdot 27 + 4\cdot 7 = 1$ ($\gcd(27, 7) = 1$) y $189 = 8\cdot 23 + 5 \equiv 5 \pmod 8$.
+  \end{itemize}
+  \item \textbf{Testigo 3 (escala no trivial $d = 5$):} $(R, I, T, K) = (15, 10, 5, 2)$.
+  \begin{itemize}
+    \item $A = 15\cdot 5 - 10\cdot 2 = 55 = 5\cdot 11$, $B = 10\cdot 5 - 15\cdot 2 = 20 = 2\cdot 5\cdot 2$, luego $(d, Q, J) = (5, 11, 2)$.
+    \item Miembro izquierdo: $(15^2 - 10^2)(5^2 - 2^2) = 125 \cdot 21 = 2625$.
+    \item Miembro derecho: $5^2 (11 - 4)(11 + 4) = 25 \cdot 7 \cdot 15 = 2625$, con transferencia exacta $25 \mid 2625$ ($2625 = 25 \cdot 105$).
+  \end{itemize}
+\end{enumerate}
+
+\section{Paso 6: Correspondencia formal en Lean 4.36.0 y alcance honesto}
+
+El paquete Lean~4 del Logro~\#16 está organizado en dos archivos sincronizados con \texttt{lakefile.lean}, \texttt{lake-manifest.json} (revisión de Mathlib \texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}, paquete \texttt{«Teorema100RestriccionProductoDiferenciasC3»}) y \texttt{lean-toolchain} (\texttt{v4.36.0}):
+\begin{itemize}
+  \item \texttt{Teorema100RestriccionProductoDiferenciasC3.lean}: extracto puro fiel a \texttt{FORMAL\_N3/AuditoriaRamaC3\_Seccion6\_22.lean} (líneas 8--19), con \texttt{EXIT\_CODE = 0} y axiomas \texttt{[propext, Quot.sound]}.
+  \item \texttt{Teorema100RestriccionProductoDiferenciasC3Verificado.lean}: importa el extracto puro y certifica los cuatro motores y el Teorema Maestro (\texttt{teorema\_100\_maestro\_restriccion\_producto\_diferencias\_c3}), con \texttt{EXIT\_CODE = 0}, \texttt{0 sorry}, \texttt{0 sorryAx}, \texttt{0 native\_decide} y \texttt{LEAN\_ACTIVOS\_FIN = 0}.
+\end{itemize}
+Las seis declaraciones públicas dependen exclusivamente de axiomas estándar de Lean~4 (\texttt{[propext, Quot.sound]} o \texttt{[propext, Classical.choice, Quot.sound]}), según consta en \texttt{verificacion\_lean\_registro.txt} y \texttt{VERIFICACION\_FINAL\_LEAN.txt}.
+
+\medskip
+\noindent\textbf{Cierre explícito de alcance.}
+Quedan demostrados y certificados formalmente el Teorema~\#100 y sus cuatro motores estructurales dentro de la rama $c = 3$ de $N_3$. El cierre global de $N_3$ y el problema general $9/9$ ($\omega(E) \ge 4$) permanecen explícitamente abiertos.
+
+\end{document}

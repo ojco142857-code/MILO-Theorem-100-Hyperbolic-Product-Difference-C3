@@ -1,0 +1,140 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+\pdfpagewidth=\paperwidth
+\pdfpageheight=\paperheight
+\setlength{\textwidth}{163mm}
+\setlength{\oddsidemargin}{-1.9mm}
+\setlength{\topmargin}{-15mm}
+\setlength{\textheight}{247mm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\tablename}{Tabla}
+
+\title{\textbf{Restricción hiperbólica del producto de diferencias y factorización coprima $Q \pm 2J$ en la rama $c = 3$ del Nivel 3}\\[4pt]
+\large Teorema \#100 del Índice Maestro de MILO (\texttt{restriccion\_producto\_diferencias\_c3})}
+\author{Guillermo Antonio Rojas Avilés\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+\date{11 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+En el marco del problema del cuadrado mágico $3\times 3$ de cuadrados perfectos estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$, ocho sumas mágicas iguales a $3E$, nueve entradas distintas y primitivas), establecemos y certificamos formalmente en Lean~4.36.0 + Mathlib el Teorema~\#100 del Índice Maestro de MILO (\texttt{restriccion\_producto\_diferencias\_c3}), perteneciente a la Sección~6.22 de la rama $c = 3$ del Nivel~3 ($N_3$, centros triprimos $E = p^{2a} q^{2b} r^{2c}$). Demostramos la identidad hiperbólica exacta $(R^2 - I^2)(T^2 - K^2) = d^2(Q - 2J)(Q + 2J)$, su puente dual con la norma gaussiana $(R^2 + I^2)(T^2 + K^2) = (RT + IK)^2 + B^2$, la coprimalidad e imparidad de los factores $Q \pm 2J$ junto con su ley exacta módulo~$8$, la necesidad estricta de las hipótesis mediante contraejemplos explícitos y la caracterización completa del colapso degenerado. Todas las identidades y testigos han sido contrastados en aritmética exacta con SymPy y verificados en Lean~4.36.0 sin \texttt{sorry}, sin \texttt{sorryAx}, sin \texttt{native\_decide} y exclusivamente sobre axiomas estándar.
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} cuadrado mágico de cuadrados $3\times 3$, dominio estrictamente positivo, Nivel~3 ($N_3$), rama $c = 3$, identidad hiperbólica de Brahmagupta--Fibonacci, coprimalidad, verificación formal en Lean~4.
+
+\section{Introducción y alcance del resultado}
+
+El problema del cuadrado mágico $3\times 3$ de cuadrados perfectos exige determinar si existen nueve enteros positivos distintos $z_1^2, \dots, z_9^2$ ($+z_i^2 > 0$, $z_i \in \mathbb{Z}_{>0}$, $\gcd(z_1,\dots,z_9) = 1$) dispuestos en una matriz $3\times 3$ cuyas tres filas, tres columnas y dos diagonales sumen todas $3E$, donde $E = z_5^2$ es el centro. La literatura clásica y moderna ---entre ella Bremner~\cite{bremner1999}, Cain~\cite{cain2022}, Rome--Yamagishi~\cite{romeyamagishi2023} y Auel--Singer~\cite{auelsinger2024}--- analiza las fuertes obstrucciones diofánticas y elípticas que bloquean soluciones $9/9$.
+
+Dentro de la arquitectura del proyecto MILO, los niveles $N_1$ ($\omega(E) = 1$) y $N_2$ ($\omega(E) = 2$, centros biprimos) han quedado cerrados incondicionalmente. En el Nivel~3 ($N_3$, centros triprimos $E = p^{2a} q^{2b} r^{2c}$ con $p, q, r \equiv 1 \pmod 4$ distintos), la estratificación por el parámetro $c \in \{0, 1, 2, 3, 4\}$ ha permitido cerrar incondicionalmente las ramas $c = 0$, $c = 4$, $c = 3$ y el sector $G^2 < P$ de $c = 2$. El Teorema~\#100 (\texttt{restriccion\_producto\_diferencias\_c3}, Sección~6.22~\cite{formaln3}) constituye la bisagra algebraica central que acopla los dos bloques gaussianos $(R, I)$ y $(T, K)$ de la rama $c = 3$ con la factorización coprima $d^2 (Q - 2J)(Q + 2J)$.
+
+\medskip
+\noindent\textbf{Teorema \#100 (MILO, \texttt{restriccion\_producto\_diferencias\_c3}) y extensión estructural.}
+\emph{Sean $R, I, T, K, A, B, d, Q, J \in \mathbb{Z}$ tales que $A = RT - IK$, $B = IT - RK$, $A^2 = d^2 Q^2$ y $B^2 = 4 d^2 J^2$. Entonces:
+\begin{enumerate}
+  \item $(R^2 - I^2)(T^2 - K^2) = d^2 (Q - 2J)(Q + 2J)$ y, en particular, $d^2 \mid (R^2 - I^2)(T^2 - K^2)$.
+  \item Dualmente, $(R^2 + I^2)(T^2 + K^2) = (RT + IK)^2 + B^2$ y $(RT + IK)^2 - A^2 = 4 R I T K$.
+  \item Si además $Q$ es impar y $\gcd(Q, J) = 1$, entonces $Q - 2J$ y $Q + 2J$ son impares y coprimos, con $(Q - 2J)(Q + 2J) \equiv 1 \pmod 8$ si $2 \mid J$ y $\equiv 5 \pmod 8$ si $2 \nmid J$.
+  \item El producto se anula si y solo si $d = 0$ o $Q = \pm 2J$.
+\end{enumerate}}
+
+\medskip
+\noindent\textbf{Delimitación honesta del alcance.}
+Este resultado certifica de manera incondicional la identidad hiperbólica del Teorema~\#100, la transferencia cuadrática de $d^2$, la coprimalidad y aritmética módulo~$8$ de $Q \pm 2J$, la necesidad estricta de las hipótesis y la caracterización del colapso degenerado en la rama $c = 3$ de $N_3$. No constituye por sí solo el cierre global de $N_3$ (donde siguen abiertos frentes en $c = 1$ y residuos de $c = 2$ fuera de $G^2 < P$) ni la resolución del problema general $9/9$ para $\omega(E) \ge 4$, ambos explícitamente abiertos.
+
+\section{Puente hiperbólico--elíptico y transferencia de $d^2$}
+
+En la aritmética gaussiana de la rama $c = 3$, dos bloques $(R, I)$ y $(T, K)$ generan el par de combinaciones bilineales $A = RT - IK$ y $B = IT - RK$. La identidad hiperbólica clásica
+\begin{equation}\label{eq:hiperbolica}
+  (R^2 - I^2)(T^2 - K^2) = (RT - IK)^2 - (IT - RK)^2 = A^2 - B^2
+\end{equation}
+convierte el producto de diferencias de cuadrados en una diferencia de cuadrados. Al sustituir las hipótesis estructurales $A^2 = d^2 Q^2$ y $B^2 = 4 d^2 J^2$, se obtiene de inmediato
+\[
+  (R^2 - I^2)(T^2 - K^2) = d^2 Q^2 - 4 d^2 J^2 = d^2 (Q - 2J)(Q + 2J),
+\]
+lo que fuerza $d^2 \mid (R^2 - I^2)(T^2 - K^2)$. Simultáneamente, el conjugado bilineal $A_+ = RT + IK$ satisface la identidad elíptica de norma gaussiana
+\begin{equation}\label{eq:eliptica}
+  (R^2 + I^2)(T^2 + K^2) = A_+^2 + B^2, \qquad A_+^2 - A^2 = 4 R I T K.
+\end{equation}
+Este puente dual (Motor~1) conecta las normas positivas de los factores primos del centro con las diferencias hiperbólicas que controlan los desplazamientos en $c = 3$.
+
+\section{Coprimalidad, ley módulo 8, necesidad de hipótesis y testigos}
+
+\subsection{Coprimalidad y aritmética módulo 8 de $Q \pm 2J$ (Motor 2)}
+Cuando $Q$ es impar y $\gcd(Q, J) = 1$, se verifica $\gcd(2, Q) = 1$, por lo que $\gcd(Q, 2J) = 1$ y existe una identidad de Bézout $a Q + b (2J) = 1$. Reescribiéndola como $(a + b) Q - b (Q - 2J) = 1$ se obtiene $\gcd(Q, Q - 2J) = 1$; como además $Q - 2J$ es impar, resulta $\gcd(2Q, Q - 2J) = 1$. Una segunda identidad de Bézout $x (2Q) + y (Q - 2J) = 1$ equivale a
+\[
+  (y + x)(Q - 2J) + x(Q + 2J) = 1,
+\]
+demostrando $\gcd(Q - 2J, Q + 2J) = 1$. En cuanto a la congruencia módulo~$8$, como $Q$ es impar se tiene $Q^2 \equiv 1 \pmod 8$, y por tanto $(Q - 2J)(Q + 2J) = Q^2 - 4 J^2 \equiv 1 - 4 J^2 \pmod 8$: si $J$ es par, $4 J^2 \equiv 0 \pmod 8$ y el producto es $\equiv 1 \pmod 8$; si $J$ es impar, $J^2 \equiv 1 \pmod 8$ y el producto es $\equiv 5 \pmod 8$. En ambos casos el producto es $\equiv 1 \pmod 4$ y nunca es múltiplo de $2$.
+
+\subsection{Necesidad de hipótesis y colapso degenerado (Motor 3)}
+Ambas hipótesis del Motor~2 son estrictamente necesarias:
+\begin{itemize}
+  \item \textbf{Omisión de $Q$ impar:} $(Q, J) = (2, 1)$ cumple $\gcd(2, 1) = 1$, pero $Q - 2J = 0$ y $Q + 2J = 4$, ambos múltiplos de $4$, luego $\gcd(Q - 2J, Q + 2J) = 4 \neq 1$.
+  \item \textbf{Omisión de $\gcd(Q, J) = 1$:} $(Q, J) = (3, 3)$ tiene $Q$ impar, pero $Q - 2J = -3$ y $Q + 2J = 9$, ambos múltiplos de $3$, luego $\gcd(Q - 2J, Q + 2J) = 3 \neq 1$.
+\end{itemize}
+Además, en un dominio de integridad como $\mathbb{Z}$, la factorización $d^2(Q - 2J)(Q + 2J)$ implica inmediatamente la equivalencia $(R^2 - I^2)(T^2 - K^2) = 0 \iff d = 0 \lor Q = 2J \lor Q = -2J$.
+
+\subsection{Testigos aritméticos exactos (Motor 4)}
+La Tabla~\ref{tab:testigos} recoge tres testigos enteros no degenerados verificados exactamente en SymPy y Lean~4, cubriendo los dos regímenes módulo~$8$ y una escala $d > 1$.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+Testigo & $(R, I, T, K)$ & $(A, B)$ & $(d, Q, J)$ & Producto & Propiedades verificadas \\
+\hline
+1 ($J$ par) & $(3, 2, 5, 2)$ & $(11, 4)$ & $(1, 11, 2)$ & $105 = 1^2 \cdot 7 \cdot 15$ & $\gcd(7, 15)=1$, $105 \equiv 1 \pmod 8$ \\
+2 ($J$ impar) & $(5, 2, 5, 4)$ & $(17, -10)$ & $(1, 17, -5)$ & $189 = 1^2 \cdot 27 \cdot 7$ & $\gcd(27, 7)=1$, $189 \equiv 5 \pmod 8$ \\
+3 ($d = 5$) & $(15, 10, 5, 2)$ & $(55, 20)$ & $(5, 11, 2)$ & $2625 = 5^2 \cdot 7 \cdot 15$ & $25 \mid 2625$, $\gcd(7, 15)=1$ \\
+\hline
+\end{tabular}
+\caption{Testigos aritméticos exactos del Teorema~\#100 verificados en SymPy y Lean~4.}
+\label{tab:testigos}
+\end{table}
+
+\section{Verificación formal en Lean 4.36.0 + Mathlib}
+
+Los dos archivos Lean del paquete (\texttt{Teorema100RestriccionProductoDiferenciasC3.lean} y \texttt{Teorema100RestriccionProductoDiferenciasC3Verificado.lean}) se compilaron en serie (\texttt{LEAN\_NUM\_THREADS=1}, \texttt{-j 1}) con Lean~4.36.0 y Mathlib (revisión \texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}), obteniendo \texttt{EXIT\_CODE = 0}, \texttt{0 sorry}, \texttt{0 sorryAx}, \texttt{0 native\_decide} y \texttt{LEAN\_ACTIVOS\_FIN = 0}. La Tabla~\ref{tab:lean} resume la correspondencia exacta y la salida de \texttt{\#print axioms}.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\begin{tabular}{|l|l|l|}
+\hline
+Declaración Lean 4 & Contenido matemático & Axiomas (\texttt{\#print axioms}) \\
+\hline
+\texttt{restriccion\_producto\_diferencias\_c3} & Teorema \#100 (extracto puro) & \texttt{[propext, Quot.sound]} \\
+\texttt{identidad\_hiperbolica\_y\_dual\_eliptica\_100} & Motor 1 (dualidad y $d^2 \mid \cdot$) & \texttt{[propext, Quot.sound]} \\
+\texttt{coprimalidad\_y\_paridad\_factores\_Q\_2J\_100} & Motor 2 (coprimalidad y mod 8) & \texttt{[propext, Quot.sound]} \\
+\texttt{necesidad\_hipotesis\_y\_colapso\_degenerado\_100} & Motor 3 (contraejemplos y cero) & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{testigos\_aritmeticos\_exactos\_c3\_100} & Motor 4 (testigos 105, 189, 2625) & \texttt{[propext, Quot.sound]} \\
+\texttt{teorema\_100\_maestro\_restriccion\_producto\_diferencias\_c3} & Teorema Maestro integrado & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\hline
+\end{tabular}
+\caption{Correspondencia formal y auditoría de axiomas en Lean~4.36.0 + Mathlib.}
+\label{tab:lean}
+\end{table}
+
+Los detalles paso a paso de cada derivación figuran en la demostración completa adjunta~\cite{demostracion100}.
+
+\begin{thebibliography}{9}
+\bibitem{bremner1999} A.~Bremner, \emph{On squares of squares}, Acta Arithmetica \textbf{88} (1999), 289--297.
+\bibitem{cain2022} R.~Cain, \emph{The $3\times 3$ magic square of squares problem}, Notas de investigación, 2022.
+\bibitem{romeyamagishi2023} N.~Rome y S.~Yamagishi, \emph{On the $3\times 3$ magic square of squares problem}, Preprint arXiv, 2023.
+\bibitem{auelsinger2024} A.~Auel y J.~Singer, \emph{Magic squares of squares and elliptic surfaces}, Preprint, 2024.
+\bibitem{formaln3} G.~A.~Rojas Avilés (MILO), \emph{AuditoriaRamaC3\_Seccion6\_22.lean}, líneas 8--19, archivo interno en \texttt{FORMAL\_N3/}, 2026.
+\bibitem{demostracion100} G.~A.~Rojas Avilés (MILO), \emph{Demostración completa del Teorema \#100 de MILO}, documento adjunto \texttt{Demostracion\_Completa\_Teorema\_100.pdf}, Honda, Tolima, 2026.
+\end{thebibliography}
+
+\end{document}

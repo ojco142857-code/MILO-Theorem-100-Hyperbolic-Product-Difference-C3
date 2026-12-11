@@ -1,0 +1,23 @@
+=== TEOREMA #100 DE MILO — RESTRICCION DEL PRODUCTO DE DIFERENCIAS EN LA RAMA c = 3 (restriccion_producto_diferencias_c3) ===
+LEAN_VERSION: Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+MATHLIB_REV: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+SORRY_PURO: 0
+SORRY_VERIFICADO: 0
+NATIVE_DECIDE_TOTAL: /tmp/build_teorema100/Teorema100RestriccionProductoDiferenciasC3.lean:0
+/tmp/build_teorema100/Teorema100RestriccionProductoDiferenciasC3Verificado.lean:0
+=== PASO 1: COMPILACION SERIAL EXTRACTO PURO (LEAN_NUM_THREADS=1, -j 1) ===
+'CuadradosMagicos3x3.Nivel3.restriccion_producto_diferencias_c3' depends on axioms: [propext, Quot.sound]
+EXIT_CODE_PURO: 0
+=== PASO 2: COMPILACION SERIAL OBJETIVO VERIFICADO (LEAN_NUM_THREADS=1, -j 1) ===
+'CuadradosMagicos3x3.Nivel3.restriccion_producto_diferencias_c3' depends on axioms: [propext, Quot.sound]
+'CuadradosMagicos3x3.Nivel3.identidad_hiperbolica_y_dual_eliptica_100' depends on axioms: [propext, Quot.sound]
+'CuadradosMagicos3x3.Nivel3.coprimalidad_y_paridad_factores_Q_2J_100' depends on axioms: [propext, Quot.sound]
+'CuadradosMagicos3x3.Nivel3.necesidad_hipotesis_y_colapso_degenerado_100' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Nivel3.testigos_aritmeticos_exactos_c3_100' depends on axioms: [propext, Quot.sound]
+'CuadradosMagicos3x3.Nivel3.teorema_100_maestro_restriccion_producto_diferencias_c3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT_CODE_VERIFICADO: 0
+LEAN_ACTIVOS_FIN: 0
